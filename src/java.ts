@@ -3,7 +3,7 @@ import {flatIndent, continuedIndent, indentNodeProp, delimitedIndent, foldNodePr
         LRLanguage, LanguageSupport} from "@codemirror/language"
 
 /// A language provider based on the [Lezer Java
-/// parser](https://github.com/lezer-parser/java), extended with
+/// parser](https://code.haverbeke.berlin/lezer/java), extended with
 /// highlighting and indentation information.
 export const javaLanguage = LRLanguage.define({
   name: "java",
