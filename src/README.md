@@ -1,6 +1,28 @@
 <!-- NOTE: README.md is generated from src/README.md -->
 
-# @codemirror/lang-java [![NPM version](https://img.shields.io/npm/v/@codemirror/lang-java.svg)](https://www.npmjs.org/package/@codemirror/lang-java)
+# @exercism/codemirror-lang-java
+
+This is Exercism's fork of
+[@codemirror/lang-java](https://code.haverbeke.berlin/codemirror/lang-java).
+It powers the Java editor on [exercism.org](https://exercism.org).
+Our changes live on the `exercism` branch. The `main` branch follows upstream.
+
+The fork adds autocomplete to the upstream package:
+
+- Java keywords, literals and primitive types.
+- Common classes from `java.lang`, `java.util`, `java.util.stream` and `java.util.function`.
+- Snippets for `main`, methods, classes, interfaces, enums, records, `if`, the loops, `switch`, `try` and `throw`.
+- Names declared in the file that are in scope at the cursor: classes, methods, fields, enum constants, record components, type parameters, parameters, local variables, loop and catch variables, lambda parameters and pattern variables. A local variable is offered only after its declaration.
+
+Completion stays quiet in strings and comments, while typing a new name, and after a `.` or `::`.
+
+The package pins `@lezer/java` to 1.1.x. Version 1.2 reads the `>>` that closes nested generics (`Map<String, List<String>>`) as a shift operator, so many common declarations fail to parse.
+
+To build and test it, run `npm install` and then `npm test`.
+
+The upstream README follows.
+
+## @codemirror/lang-java [![NPM version](https://img.shields.io/npm/v/@codemirror/lang-java.svg)](https://www.npmjs.org/package/@codemirror/lang-java)
 
 [ [**WEBSITE**](https://codemirror.net/) | [**ISSUES**](https://code.haverbeke.berlin/codemirror/dev/issues) | [**FORUM**](https://discuss.codemirror.net/c/next/) | [**CHANGELOG**](https://code.haverbeke.berlin/codemirror/lang-java/src/branch/main/CHANGELOG.md) ]
 
@@ -23,7 +45,7 @@ to communication around the project.
 
 ```javascript
 import {EditorView, basicSetup} from "codemirror"
-import {java} from "@codemirror/lang-java"
+import {java} from "@exercism/codemirror-lang-java"
 
 const view = new EditorView({
   parent: document.body,
@@ -37,3 +59,9 @@ const view = new EditorView({
 @java
 
 @javaLanguage
+
+@snippets
+
+@builtins
+
+@localCompletionSource
