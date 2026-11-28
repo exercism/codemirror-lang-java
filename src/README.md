@@ -16,9 +16,9 @@ The fork adds autocomplete to the upstream package:
 
 Completion stays quiet in strings and comments, while typing a new name, and after a `.` or `::`.
 
-The package pins `@lezer/java` to 1.1.x. Version 1.2 reads the `>>` that closes nested generics (`Map<String, List<String>>`) as a shift operator, so many common declarations fail to parse.
+The package uses Exercism's fork of the grammar, `@exercism/lezer-java`, in place of `@lezer/java`. The fork parses nested generics (`Map<String, List<String>>`) and lets `to`, `with` and the other module declaration words be used as names.
 
-To build and test it, run `npm install` and then `npm test`.
+To build and test it, run `npm install` and then `npm test`. The grammar is a local dependency for now, so it needs a built checkout of `@exercism/lezer-java` next to this one. The `.npmrc` makes npm copy it in, so after a change to the grammar, run `npm install` again.
 
 The upstream README follows.
 

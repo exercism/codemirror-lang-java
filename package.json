@@ -29,8 +29,8 @@
     "@codemirror/autocomplete": "^6.0.0",
     "@codemirror/language": "^6.0.0",
     "@codemirror/state": "^6.0.0",
-    "@lezer/common": "^1.0.0",
-    "@lezer/java": "~1.1.5"
+    "@exercism/lezer-java": "file:../lezer-java",
+    "@lezer/common": "^1.0.0"
   },
   "devDependencies": {
     "@codemirror/buildhelper": "^1.0.0"

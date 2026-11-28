@@ -1,4 +1,4 @@
-import {parser} from "@lezer/java"
+import {parser} from "@exercism/lezer-java"
 import {flatIndent, continuedIndent, indentNodeProp, delimitedIndent, foldNodeProp, foldInside,
         LRLanguage, LanguageSupport} from "@codemirror/language"
 import {completeFromList, Completion} from "@codemirror/autocomplete"
@@ -7,7 +7,7 @@ import {localCompletionSource, ifInCode} from "./complete"
 
 export {snippets, localCompletionSource}
 
-/// A language provider based on the [Lezer Java
+/// A language provider based on Exercism's fork of the [Lezer Java
 /// parser](https://code.haverbeke.berlin/lezer/java), extended with
 /// highlighting and indentation information.
 export const javaLanguage = LRLanguage.define({

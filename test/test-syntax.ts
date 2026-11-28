@@ -58,6 +58,21 @@ describe("Java syntax", () => {
       """;
 }`))
 
+  it("parses switch expressions and yield", () =>
+    parses(`class A {
+  String f(int n) {
+    return switch (n) {
+      case 1 -> "one";
+      default -> { yield "many"; }
+    };
+  }
+}`))
+
+  it("parses module declaration words as names", () =>
+    parses(`class A {
+  boolean f(List<Integer> to) { int with = 1; return to.isEmpty(); }
+}`))
+
   it("parses switch statement rules", () =>
     parses(`class A {
   void f(int n) {
