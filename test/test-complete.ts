@@ -1,13 +1,24 @@
-import {EditorState} from "@codemirror/state"
+import {EditorState, Extension} from "@codemirror/state"
+import {ensureSyntaxTree} from "@codemirror/language"
 import {CompletionContext, CompletionResult, CompletionSource} from "@codemirror/autocomplete"
 import {java, javaLanguage, localCompletionSource} from "@exercism/codemirror-lang-java"
 import ist from "ist"
 
-function run(source: CompletionSource, doc: string, explicit: boolean) {
+function state(doc: string, extensions: Extension) {
   let cur = doc.indexOf("|")
   doc = doc.slice(0, cur) + doc.slice(cur + 1)
-  let state = EditorState.create({doc, selection: {anchor: cur}, extensions: [javaLanguage]})
-  return source(new CompletionContext(state, cur, explicit)) as CompletionResult | null
+  let s = EditorState.create({doc, selection: {anchor: cur}, extensions})
+  // EditorState.create parses for at most 20ms, and the editor finishes
+  // the parse in the background. On a busy machine the tree would stop
+  // short of the cursor. Finish the parse, and apply an empty
+  // transaction so that syntaxTree(state) returns the full tree.
+  ensureSyntaxTree(s, doc.length, 5000)
+  return {state: s.update({}).state, cur}
+}
+
+function run(source: CompletionSource, doc: string, explicit: boolean) {
+  let {state: s, cur} = state(doc, javaLanguage)
+  return source(new CompletionContext(s, cur, explicit)) as CompletionResult | null
 }
 
 function get(doc: string, conf: {explicit?: boolean} = {}) {
@@ -21,12 +32,10 @@ function getExp(doc: string) {
 
 // The labels offered by every source in java(), keywords and snippets included.
 function getAll(doc: string) {
-  let cur = doc.indexOf("|")
-  let text = doc.slice(0, cur) + doc.slice(cur + 1)
-  let state = EditorState.create({doc: text, selection: {anchor: cur}, extensions: [java()]})
+  let {state: s, cur} = state(doc, java())
   let labels: string[] = []
-  for (let source of state.languageDataAt<CompletionSource>("autocomplete", cur)) {
-    let result = source(new CompletionContext(state, cur, false)) as CompletionResult | null
+  for (let source of s.languageDataAt<CompletionSource>("autocomplete", cur)) {
+    let result = source(new CompletionContext(s, cur, false)) as CompletionResult | null
     if (result) for (let o of result.options) labels.push(o.label)
   }
   return labels
