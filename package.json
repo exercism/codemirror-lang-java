@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-java",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Java language support for the CodeMirror code editor, with autocomplete, for Exercism",
   "scripts": {
     "test": "cm-runtests",
