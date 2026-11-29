@@ -37,7 +37,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/exercism/lang-java.git"
+    "url": "git+https://github.com/exercism/codemirror-lang-java.git"
   },
   "files": [
     "dist",
@@ -45,9 +45,9 @@
     "README.md",
     "CHANGELOG.md"
   ],
-  "homepage": "https://github.com/exercism/lang-java#readme",
+  "homepage": "https://github.com/exercism/codemirror-lang-java#readme",
   "bugs": {
-    "url": "https://github.com/exercism/lang-java/issues"
+    "url": "https://github.com/exercism/codemirror-lang-java/issues"
   },
   "publishConfig": {
     "access": "public"
