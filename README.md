@@ -24,7 +24,7 @@ To use it, install it from npm:
 npm install @exercism/codemirror-lang-java
 ```
 
-To build and test it from a checkout, run `npm install` and then `npm test`. The install builds the package.
+To build and test it from a checkout, run `npm install` (which also builds the package), then `npm test`.
 
 The upstream README follows.
 
