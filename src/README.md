@@ -14,7 +14,7 @@ The fork adds autocomplete to the upstream package:
 - Snippets for `main`, methods, classes, interfaces, enums, records, `if`, the loops, `switch`, `try` and `throw`.
 - Names declared in the file that are in scope at the cursor: classes, methods, fields, enum constants, record components, type parameters, parameters, local variables, loop and catch variables, lambda parameters and pattern variables. A local variable is offered only after its declaration.
 
-Completion stays quiet in strings and comments, while typing a new name, and after a `.` or `::`.
+Completion offers nothing in strings and comments, while you type a new name, and after a `.` or `::`.
 
 The package uses Exercism's fork of the grammar, `@exercism/lezer-java`, in place of `@lezer/java`. The fork parses nested generics (`Map<String, List<String>>`) and lets `to`, `with` and the other module declaration words be used as names.
 
