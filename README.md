@@ -18,7 +18,13 @@ Completion offers nothing in strings and comments, while you type a new name, an
 
 The package uses Exercism's fork of the grammar, `@exercism/lezer-java`, in place of `@lezer/java`. The fork parses nested generics (`Map<String, List<String>>`) and lets `to`, `with` and the other module declaration words be used as names.
 
-To build and test it, run `npm install` and then `npm test`. The grammar is a local dependency for now, so it needs a built checkout of `@exercism/lezer-java` next to this one. The `.npmrc` makes npm copy it in, so after a change to the grammar, run `npm install` again.
+To use it, install it from npm:
+
+```
+npm install @exercism/codemirror-lang-java
+```
+
+To build and test it from a checkout, run `npm install` and then `npm test`. The install builds the package.
 
 The upstream README follows.
 
