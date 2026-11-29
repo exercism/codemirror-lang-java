@@ -1,7 +1,7 @@
 {
-  "name": "@codemirror/lang-java",
+  "name": "@exercism/codemirror-lang-java",
   "version": "6.0.2",
-  "description": "Java language support for the CodeMirror code editor",
+  "description": "Java language support for the CodeMirror code editor, with autocomplete, for Exercism",
   "scripts": {
     "test": "cm-runtests",
     "prepare": "cm-buildhelper src/java.ts"
@@ -26,14 +26,17 @@
   "sideEffects": false,
   "license": "MIT",
   "dependencies": {
+    "@codemirror/autocomplete": "^6.0.0",
     "@codemirror/language": "^6.0.0",
-    "@lezer/java": "^1.0.0"
+    "@codemirror/state": "^6.0.0",
+    "@exercism/lezer-java": "file:../lezer-java",
+    "@lezer/common": "^1.0.0"
   },
   "devDependencies": {
     "@codemirror/buildhelper": "^1.0.0"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://code.haverbeke.berlin/codemirror/lang-java.git"
+    "url": "git+https://github.com/exercism/lang-java.git"
   }
 }
